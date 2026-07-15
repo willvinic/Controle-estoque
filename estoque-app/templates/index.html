@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Manifesto de Estoque</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;600;700&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+  <div class="wharf-bg"></div>
+
+  <header class="masthead">
+    <div class="masthead__inner">
+      <p class="eyebrow">Controle de armazém &middot; Doc. Nº <span id="doc-number">001</span></p>
+      <h1 class="masthead__title">Manifesto&nbsp;de&nbsp;Estoque</h1>
+      <p class="masthead__sub">Registre entradas e saídas de cada item do seu depósito.</p>
+    </div>
+  </header>
+
+  <main class="deck">
+
+    <section class="entry-card" aria-labelledby="entry-title">
+      <div class="entry-card__tab">Nova entrada</div>
+      <h2 id="entry-title" class="sr-only">Cadastrar novo produto</h2>
+      <form id="form-novo-produto" class="entry-form">
+        <label class="field">
+          <span class="field__label">Nome do produto</span>
+          <input type="text" name="nome" id="input-nome" placeholder="Ex.: Caixa de parafusos 8mm" required>
+        </label>
+        <label class="field field--qty">
+          <span class="field__label">Qtd. inicial</span>
+          <input type="number" name="quantidade" id="input-quantidade" min="0" placeholder="0" required>
+        </label>
+        <button type="submit" class="btn btn--stamp-mustard">Registrar item</button>
+      </form>
+      <p class="entry-feedback" id="entry-feedback" role="status"></p>
+    </section>
+
+    <section class="ledger" aria-labelledby="ledger-title">
+      <div class="ledger__head">
+        <h2 id="ledger-title">Itens no depósito</h2>
+        <span class="ledger__count" id="contagem-itens">0 itens</span>
+      </div>
+
+      <div id="lista-produtos" class="tickets"></div>
+
+      <p class="empty-state" id="empty-state">
+        Nenhum item registrado ainda. Use o formulário acima para dar entrada no primeiro produto.
+      </p>
+    </section>
+
+  </main>
+
+  <footer class="foot-strip">
+    <span>Manifesto de Estoque</span>
+    <span class="foot-strip__dot">&middot;</span>
+    <span>projeto de estudo em Flask</span>
+  </footer>
+
+  <template id="ticket-template">
+    <article class="ticket" data-nome="">
+      <div class="ticket__perforation" aria-hidden="true"></div>
+      <div class="ticket__body">
+        <div class="ticket__top">
+          <h3 class="ticket__nome"></h3>
+          <button type="button" class="ticket__remover" title="Remover produto" aria-label="Remover produto">&times;</button>
+        </div>
+        <p class="ticket__label">Quantidade em estoque</p>
+        <p class="ticket__qtd"></p>
+
+        <div class="ticket__controls">
+          <div class="ticket__group">
+            <input type="number" class="ticket__input" min="1" placeholder="Qtd." aria-label="Valor para movimentar">
+          </div>
+          <div class="ticket__buttons">
+            <button type="button" class="btn btn--stamp-green" data-acao="aumentar">+ Entrada</button>
+            <button type="button" class="btn btn--stamp-red" data-acao="diminuir">&minus; Saída</button>
+          </div>
+        </div>
+        <p class="ticket__feedback" role="status"></p>
+      </div>
+    </article>
+  </template>
+
+  <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
